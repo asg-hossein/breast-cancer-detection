@@ -24,7 +24,11 @@ def generate_hw5_html_report():
     with open(retrain_log_path, "r", encoding="utf-8") as f:
         retrain_data = json.load(f)
 
-    saved_models = [f for f in os.listdir(MODELS_DIR) if f.endswith(".pkl")] if os.path.exists(MODELS_DIR) else []
+    saved_models = (
+        [f for f in os.listdir(MODELS_DIR) if f.endswith(".pkl")]
+        if os.path.exists(MODELS_DIR)
+        else []
+    )
     drift_detected = drift_data.get("drift_detected", False)
     drifted_share = drift_data.get("drifted_columns_share", 0.0) * 100
     threshold = drift_data.get("threshold", 0.2) * 100
