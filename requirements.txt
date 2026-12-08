@@ -30,3 +30,5 @@ black==26.5.1
 isort==9.0.2
 flake8==7.4.1
 pre-commit==4.6.2
+
+ 
